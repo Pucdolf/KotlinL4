@@ -5,27 +5,110 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:backgroundTint="#DC143C"
     tools:context=".MainActivity">
 
+    <TextView
+        android:id="@+id/textView5"
+        android:layout_width="78dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="168dp"
+        android:text="B"
+        android:textAlignment="center"
+        android:textColor="#FF00FF"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <Button
-        android:id="@+id/b"
+        android:id="@+id/btnSub"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="160dp"
-        android:layout_marginTop="300dp"
-        android:text="Button"
+        android:layout_marginStart="232dp"
+        android:layout_marginTop="276dp"
+        android:backgroundTint="#FF0000"
+        android:text="-"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:id="@+id/p"
+        android:id="@+id/editReal1"
+        android:layout_width="99dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="140dp"
+        android:layout_marginTop="72dp"
+        android:backgroundTint="#00FF00"
+        android:ems="10"
+        android:hint="a"
+        android:inputType="text"
+        android:textColor="#00FF00"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/editReal2"
+        android:layout_width="99dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="140dp"
+        android:layout_marginTop="168dp"
+        android:backgroundTint="#00FF00"
+        android:ems="10"
+        android:hint="c"
+        android:inputType="text"
+        android:textColor="#00FF00"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/editImag1"
+        android:layout_width="99dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="268dp"
+        android:layout_marginTop="72dp"
+        android:backgroundTint="#00FF00"
+        android:ems="10"
+        android:hint="b"
+        android:inputType="text"
+        android:textColor="#00FF00"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/editImag2"
+        android:layout_width="99dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="272dp"
+        android:layout_marginTop="168dp"
+        android:backgroundTint="#00FF00"
+        android:ems="10"
+        android:hint="d"
+        android:inputType="text"
+        android:textColor="#00FF00"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="100dp"
-        android:layout_marginTop="232dp"
-        android:ems="10"
-        android:hint="Podaj swoje imię!"
-        android:inputType="text"
+        android:layout_marginStart="72dp"
+        android:layout_marginTop="276dp"
+        android:backgroundTint="#FF0000"
+        android:text="+"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="78dp"
+        android:layout_height="41dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="72dp"
+        android:text="A"
+        android:textAlignment="center"
+        android:textColor="#FF00FF"
+        android:textSize="24sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
