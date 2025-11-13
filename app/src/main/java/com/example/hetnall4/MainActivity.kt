@@ -20,7 +20,9 @@ class MainActivity : ComponentActivity() {
         val btnAdd = findViewById<Button>(R.id.btnAdd)
         val btnSub = findViewById<Button>(R.id.btnSub)
 
-        // --- FILTR NA POPRAWNE LICZBY --- //
+        val spinnerOp = findViewById<Spinner>(R.id.spinnerOp)
+
+
         val numberFilter = object : InputFilter {
             override fun filter(
                 source: CharSequence?,
@@ -30,33 +32,34 @@ class MainActivity : ComponentActivity() {
                 dstart: Int,
                 dend: Int
             ): CharSequence? {
+
                 val newText = dest.toString().substring(0, dstart) +
                         source.toString().substring(start, end) +
                         dest.toString().substring(dend)
 
-                // pusty jest ok
                 if (newText.isEmpty()) return null
-
-                // tylko "-" → wciąż pozwalamy, bo użytkownik dopiero wpisuje
                 if (newText == "-") return null
-
-                // "." albo "-." → jeszcze niepoprawne, ale pozwalamy pisać dalej
                 if (newText == "." || newText == "-.") return null
 
-                // regex poprawnej liczby: -12.34, 0.5, -0.1, 5, -7
                 val regex = Regex("^-?\\d*(\\.\\d*)?$")
 
                 return if (regex.matches(newText)) null else ""
             }
         }
 
-        // dodajemy ten filtr do wszystkich pól
         editReal1.filters = arrayOf(numberFilter)
         editImag1.filters = arrayOf(numberFilter)
         editReal2.filters = arrayOf(numberFilter)
         editImag2.filters = arrayOf(numberFilter)
 
-        // --- FUNKCJA LICZENIA --- //
+        val ops = arrayOf("+", "-")
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_dropdown_item,
+            ops
+        )
+        spinnerOp.adapter = adapter
+
         fun calculate(op: String) {
 
             val fields = listOf(editReal1, editImag1, editReal2, editImag2)
@@ -98,8 +101,28 @@ class MainActivity : ComponentActivity() {
             ).show()
         }
 
-        // kliknięcia
         btnAdd.setOnClickListener { calculate("+") }
         btnSub.setOnClickListener { calculate("-") }
+
+        spinnerOp.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            var firstSelect = true
+
+            override fun onItemSelected(
+                parent: AdapterView<*>?,
+                view: android.view.View?,
+                position: Int,
+                id: Long
+            ) {
+                if (firstSelect) {
+                    firstSelect = false
+                    return
+                }
+
+                val op = parent?.getItemAtPosition(position).toString()
+                calculate(op)
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
     }
 }
